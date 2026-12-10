@@ -1,0 +1,401 @@
+customer_id,company_name,segment,region
+CUST-0001,Client Corp 0001,SMB,North America
+CUST-0002,Client Corp 0002,Enterprise,LATAM
+CUST-0003,Client Corp 0003,Mid-Market,EMEA
+CUST-0004,Client Corp 0004,Mid-Market,APAC
+CUST-0005,Client Corp 0005,SMB,North America
+CUST-0006,Client Corp 0006,SMB,APAC
+CUST-0007,Client Corp 0007,SMB,North America
+CUST-0008,Client Corp 0008,Enterprise,North America
+CUST-0009,Client Corp 0009,Mid-Market,LATAM
+CUST-0010,Client Corp 0010,Mid-Market,North America
+CUST-0011,Client Corp 0011,SMB,North America
+CUST-0012,Client Corp 0012,Enterprise,LATAM
+CUST-0013,Client Corp 0013,Mid-Market,LATAM
+CUST-0014,Client Corp 0014,SMB,EMEA
+CUST-0015,Client Corp 0015,SMB,EMEA
+CUST-0016,Client Corp 0016,SMB,North America
+CUST-0017,Client Corp 0017,SMB,North America
+CUST-0018,Client Corp 0018,Mid-Market,North America
+CUST-0019,Client Corp 0019,SMB,EMEA
+CUST-0020,Client Corp 0020,SMB,APAC
+CUST-0021,Client Corp 0021,Mid-Market,APAC
+CUST-0022,Client Corp 0022,SMB,APAC
+CUST-0023,Client Corp 0023,SMB,North America
+CUST-0024,Client Corp 0024,SMB,EMEA
+CUST-0025,Client Corp 0025,SMB,North America
+CUST-0026,Client Corp 0026,Mid-Market,EMEA
+CUST-0027,Client Corp 0027,SMB,North America
+CUST-0028,Client Corp 0028,Mid-Market,APAC
+CUST-0029,Client Corp 0029,Mid-Market,North America
+CUST-0030,Client Corp 0030,SMB,North America
+CUST-0031,Client Corp 0031,Mid-Market,North America
+CUST-0032,Client Corp 0032,SMB,APAC
+CUST-0033,Client Corp 0033,SMB,EMEA
+CUST-0034,Client Corp 0034,Enterprise,North America
+CUST-0035,Client Corp 0035,Enterprise,North America
+CUST-0036,Client Corp 0036,Mid-Market,EMEA
+CUST-0037,Client Corp 0037,SMB,North America
+CUST-0038,Client Corp 0038,SMB,APAC
+CUST-0039,Client Corp 0039,Mid-Market,EMEA
+CUST-0040,Client Corp 0040,SMB,North America
+CUST-0041,Client Corp 0041,SMB,North America
+CUST-0042,Client Corp 0042,SMB,LATAM
+CUST-0043,Client Corp 0043,SMB,North America
+CUST-0044,Client Corp 0044,Enterprise,North America
+CUST-0045,Client Corp 0045,SMB,APAC
+CUST-0046,Client Corp 0046,Mid-Market,LATAM
+CUST-0047,Client Corp 0047,SMB,LATAM
+CUST-0048,Client Corp 0048,Mid-Market,APAC
+CUST-0049,Client Corp 0049,Mid-Market,North America
+CUST-0050,Client Corp 0050,SMB,North America
+CUST-0051,Client Corp 0051,Enterprise,APAC
+CUST-0052,Client Corp 0052,Mid-Market,EMEA
+CUST-0053,Client Corp 0053,Enterprise,North America
+CUST-0054,Client Corp 0054,Enterprise,LATAM
+CUST-0055,Client Corp 0055,Mid-Market,North America
+CUST-0056,Client Corp 0056,Enterprise,EMEA
+CUST-0057,Client Corp 0057,SMB,North America
+CUST-0058,Client Corp 0058,SMB,EMEA
+CUST-0059,Client Corp 0059,SMB,North America
+CUST-0060,Client Corp 0060,SMB,North America
+CUST-0061,Client Corp 0061,SMB,North America
+CUST-0062,Client Corp 0062,SMB,EMEA
+CUST-0063,Client Corp 0063,Mid-Market,EMEA
+CUST-0064,Client Corp 0064,SMB,EMEA
+CUST-0065,Client Corp 0065,SMB,LATAM
+CUST-0066,Client Corp 0066,Mid-Market,North America
+CUST-0067,Client Corp 0067,SMB,North America
+CUST-0068,Client Corp 0068,Mid-Market,APAC
+CUST-0069,Client Corp 0069,SMB,North America
+CUST-0070,Client Corp 0070,Enterprise,LATAM
+CUST-0071,Client Corp 0071,Mid-Market,North America
+CUST-0072,Client Corp 0072,SMB,LATAM
+CUST-0073,Client Corp 0073,SMB,North America
+CUST-0074,Client Corp 0074,Mid-Market,APAC
+CUST-0075,Client Corp 0075,Mid-Market,EMEA
+CUST-0076,Client Corp 0076,Mid-Market,LATAM
+CUST-0077,Client Corp 0077,Mid-Market,North America
+CUST-0078,Client Corp 0078,SMB,EMEA
+CUST-0079,Client Corp 0079,SMB,LATAM
+CUST-0080,Client Corp 0080,SMB,EMEA
+CUST-0081,Client Corp 0081,Enterprise,EMEA
+CUST-0082,Client Corp 0082,Mid-Market,EMEA
+CUST-0083,Client Corp 0083,SMB,EMEA
+CUST-0084,Client Corp 0084,SMB,EMEA
+CUST-0085,Client Corp 0085,SMB,EMEA
+CUST-0086,Client Corp 0086,SMB,LATAM
+CUST-0087,Client Corp 0087,Mid-Market,North America
+CUST-0088,Client Corp 0088,Mid-Market,North America
+CUST-0089,Client Corp 0089,Enterprise,LATAM
+CUST-0090,Client Corp 0090,SMB,APAC
+CUST-0091,Client Corp 0091,SMB,EMEA
+CUST-0092,Client Corp 0092,Mid-Market,EMEA
+CUST-0093,Client Corp 0093,Mid-Market,North America
+CUST-0094,Client Corp 0094,Mid-Market,North America
+CUST-0095,Client Corp 0095,Mid-Market,EMEA
+CUST-0096,Client Corp 0096,SMB,North America
+CUST-0097,Client Corp 0097,Mid-Market,EMEA
+CUST-0098,Client Corp 0098,SMB,North America
+CUST-0099,Client Corp 0099,SMB,LATAM
+CUST-0100,Client Corp 0100,SMB,LATAM
+CUST-0101,Client Corp 0101,SMB,EMEA
+CUST-0102,Client Corp 0102,Mid-Market,EMEA
+CUST-0103,Client Corp 0103,SMB,North America
+CUST-0104,Client Corp 0104,Mid-Market,APAC
+CUST-0105,Client Corp 0105,Enterprise,EMEA
+CUST-0106,Client Corp 0106,SMB,North America
+CUST-0107,Client Corp 0107,SMB,LATAM
+CUST-0108,Client Corp 0108,Mid-Market,APAC
+CUST-0109,Client Corp 0109,SMB,LATAM
+CUST-0110,Client Corp 0110,SMB,EMEA
+CUST-0111,Client Corp 0111,SMB,EMEA
+CUST-0112,Client Corp 0112,SMB,North America
+CUST-0113,Client Corp 0113,Enterprise,LATAM
+CUST-0114,Client Corp 0114,Mid-Market,APAC
+CUST-0115,Client Corp 0115,Mid-Market,North America
+CUST-0116,Client Corp 0116,Enterprise,North America
+CUST-0117,Client Corp 0117,Mid-Market,North America
+CUST-0118,Client Corp 0118,SMB,APAC
+CUST-0119,Client Corp 0119,Enterprise,LATAM
+CUST-0120,Client Corp 0120,Mid-Market,North America
+CUST-0121,Client Corp 0121,Mid-Market,EMEA
+CUST-0122,Client Corp 0122,Enterprise,North America
+CUST-0123,Client Corp 0123,SMB,LATAM
+CUST-0124,Client Corp 0124,SMB,APAC
+CUST-0125,Client Corp 0125,SMB,APAC
+CUST-0126,Client Corp 0126,SMB,EMEA
+CUST-0127,Client Corp 0127,Mid-Market,North America
+CUST-0128,Client Corp 0128,Enterprise,North America
+CUST-0129,Client Corp 0129,SMB,North America
+CUST-0130,Client Corp 0130,Mid-Market,APAC
+CUST-0131,Client Corp 0131,SMB,APAC
+CUST-0132,Client Corp 0132,SMB,LATAM
+CUST-0133,Client Corp 0133,SMB,LATAM
+CUST-0134,Client Corp 0134,SMB,EMEA
+CUST-0135,Client Corp 0135,Enterprise,APAC
+CUST-0136,Client Corp 0136,SMB,LATAM
+CUST-0137,Client Corp 0137,Mid-Market,APAC
+CUST-0138,Client Corp 0138,Mid-Market,North America
+CUST-0139,Client Corp 0139,SMB,EMEA
+CUST-0140,Client Corp 0140,Enterprise,North America
+CUST-0141,Client Corp 0141,Enterprise,LATAM
+CUST-0142,Client Corp 0142,SMB,EMEA
+CUST-0143,Client Corp 0143,SMB,North America
+CUST-0144,Client Corp 0144,SMB,EMEA
+CUST-0145,Client Corp 0145,SMB,EMEA
+CUST-0146,Client Corp 0146,SMB,North America
+CUST-0147,Client Corp 0147,Mid-Market,North America
+CUST-0148,Client Corp 0148,Mid-Market,EMEA
+CUST-0149,Client Corp 0149,SMB,EMEA
+CUST-0150,Client Corp 0150,SMB,APAC
+CUST-0151,Client Corp 0151,Enterprise,EMEA
+CUST-0152,Client Corp 0152,SMB,APAC
+CUST-0153,Client Corp 0153,SMB,EMEA
+CUST-0154,Client Corp 0154,SMB,EMEA
+CUST-0155,Client Corp 0155,Enterprise,APAC
+CUST-0156,Client Corp 0156,SMB,North America
+CUST-0157,Client Corp 0157,Mid-Market,North America
+CUST-0158,Client Corp 0158,Mid-Market,North America
+CUST-0159,Client Corp 0159,SMB,APAC
+CUST-0160,Client Corp 0160,Mid-Market,EMEA
+CUST-0161,Client Corp 0161,SMB,EMEA
+CUST-0162,Client Corp 0162,Mid-Market,North America
+CUST-0163,Client Corp 0163,Mid-Market,North America
+CUST-0164,Client Corp 0164,Mid-Market,North America
+CUST-0165,Client Corp 0165,SMB,North America
+CUST-0166,Client Corp 0166,Mid-Market,EMEA
+CUST-0167,Client Corp 0167,SMB,North America
+CUST-0168,Client Corp 0168,SMB,North America
+CUST-0169,Client Corp 0169,SMB,LATAM
+CUST-0170,Client Corp 0170,Mid-Market,North America
+CUST-0171,Client Corp 0171,Mid-Market,EMEA
+CUST-0172,Client Corp 0172,SMB,APAC
+CUST-0173,Client Corp 0173,Mid-Market,North America
+CUST-0174,Client Corp 0174,SMB,EMEA
+CUST-0175,Client Corp 0175,Mid-Market,APAC
+CUST-0176,Client Corp 0176,SMB,LATAM
+CUST-0177,Client Corp 0177,Mid-Market,North America
+CUST-0178,Client Corp 0178,SMB,LATAM
+CUST-0179,Client Corp 0179,Enterprise,EMEA
+CUST-0180,Client Corp 0180,SMB,North America
+CUST-0181,Client Corp 0181,SMB,EMEA
+CUST-0182,Client Corp 0182,SMB,LATAM
+CUST-0183,Client Corp 0183,Enterprise,EMEA
+CUST-0184,Client Corp 0184,Enterprise,North America
+CUST-0185,Client Corp 0185,SMB,EMEA
+CUST-0186,Client Corp 0186,Mid-Market,North America
+CUST-0187,Client Corp 0187,Mid-Market,North America
+CUST-0188,Client Corp 0188,Mid-Market,North America
+CUST-0189,Client Corp 0189,Mid-Market,North America
+CUST-0190,Client Corp 0190,SMB,North America
+CUST-0191,Client Corp 0191,SMB,North America
+CUST-0192,Client Corp 0192,Enterprise,EMEA
+CUST-0193,Client Corp 0193,Enterprise,North America
+CUST-0194,Client Corp 0194,Mid-Market,North America
+CUST-0195,Client Corp 0195,SMB,APAC
+CUST-0196,Client Corp 0196,SMB,EMEA
+CUST-0197,Client Corp 0197,Mid-Market,EMEA
+CUST-0198,Client Corp 0198,Enterprise,North America
+CUST-0199,Client Corp 0199,Enterprise,North America
+CUST-0200,Client Corp 0200,Mid-Market,North America
+CUST-0201,Client Corp 0201,Mid-Market,North America
+CUST-0202,Client Corp 0202,SMB,North America
+CUST-0203,Client Corp 0203,SMB,North America
+CUST-0204,Client Corp 0204,Enterprise,North America
+CUST-0205,Client Corp 0205,Mid-Market,North America
+CUST-0206,Client Corp 0206,SMB,EMEA
+CUST-0207,Client Corp 0207,SMB,North America
+CUST-0208,Client Corp 0208,Mid-Market,North America
+CUST-0209,Client Corp 0209,SMB,EMEA
+CUST-0210,Client Corp 0210,SMB,EMEA
+CUST-0211,Client Corp 0211,Mid-Market,North America
+CUST-0212,Client Corp 0212,Mid-Market,APAC
+CUST-0213,Client Corp 0213,Mid-Market,EMEA
+CUST-0214,Client Corp 0214,SMB,North America
+CUST-0215,Client Corp 0215,Mid-Market,APAC
+CUST-0216,Client Corp 0216,SMB,LATAM
+CUST-0217,Client Corp 0217,SMB,North America
+CUST-0218,Client Corp 0218,Mid-Market,North America
+CUST-0219,Client Corp 0219,Mid-Market,APAC
+CUST-0220,Client Corp 0220,Mid-Market,EMEA
+CUST-0221,Client Corp 0221,Mid-Market,North America
+CUST-0222,Client Corp 0222,Mid-Market,North America
+CUST-0223,Client Corp 0223,SMB,North America
+CUST-0224,Client Corp 0224,SMB,EMEA
+CUST-0225,Client Corp 0225,SMB,EMEA
+CUST-0226,Client Corp 0226,SMB,North America
+CUST-0227,Client Corp 0227,Enterprise,EMEA
+CUST-0228,Client Corp 0228,SMB,EMEA
+CUST-0229,Client Corp 0229,Enterprise,North America
+CUST-0230,Client Corp 0230,Mid-Market,North America
+CUST-0231,Client Corp 0231,Mid-Market,EMEA
+CUST-0232,Client Corp 0232,Mid-Market,APAC
+CUST-0233,Client Corp 0233,Mid-Market,EMEA
+CUST-0234,Client Corp 0234,SMB,EMEA
+CUST-0235,Client Corp 0235,SMB,North America
+CUST-0236,Client Corp 0236,Mid-Market,North America
+CUST-0237,Client Corp 0237,SMB,EMEA
+CUST-0238,Client Corp 0238,SMB,North America
+CUST-0239,Client Corp 0239,Mid-Market,North America
+CUST-0240,Client Corp 0240,SMB,North America
+CUST-0241,Client Corp 0241,Enterprise,North America
+CUST-0242,Client Corp 0242,Enterprise,North America
+CUST-0243,Client Corp 0243,Enterprise,North America
+CUST-0244,Client Corp 0244,SMB,North America
+CUST-0245,Client Corp 0245,SMB,North America
+CUST-0246,Client Corp 0246,Enterprise,APAC
+CUST-0247,Client Corp 0247,SMB,EMEA
+CUST-0248,Client Corp 0248,Enterprise,EMEA
+CUST-0249,Client Corp 0249,Enterprise,APAC
+CUST-0250,Client Corp 0250,Enterprise,EMEA
+CUST-0251,Client Corp 0251,SMB,North America
+CUST-0252,Client Corp 0252,SMB,EMEA
+CUST-0253,Client Corp 0253,Enterprise,EMEA
+CUST-0254,Client Corp 0254,SMB,EMEA
+CUST-0255,Client Corp 0255,SMB,North America
+CUST-0256,Client Corp 0256,Mid-Market,North America
+CUST-0257,Client Corp 0257,Enterprise,North America
+CUST-0258,Client Corp 0258,Mid-Market,North America
+CUST-0259,Client Corp 0259,Mid-Market,EMEA
+CUST-0260,Client Corp 0260,SMB,EMEA
+CUST-0261,Client Corp 0261,Mid-Market,North America
+CUST-0262,Client Corp 0262,Enterprise,LATAM
+CUST-0263,Client Corp 0263,SMB,EMEA
+CUST-0264,Client Corp 0264,Mid-Market,North America
+CUST-0265,Client Corp 0265,Enterprise,North America
+CUST-0266,Client Corp 0266,Mid-Market,North America
+CUST-0267,Client Corp 0267,Mid-Market,North America
+CUST-0268,Client Corp 0268,Mid-Market,North America
+CUST-0269,Client Corp 0269,SMB,North America
+CUST-0270,Client Corp 0270,SMB,North America
+CUST-0271,Client Corp 0271,Mid-Market,North America
+CUST-0272,Client Corp 0272,Mid-Market,APAC
+CUST-0273,Client Corp 0273,Enterprise,North America
+CUST-0274,Client Corp 0274,Enterprise,EMEA
+CUST-0275,Client Corp 0275,Mid-Market,North America
+CUST-0276,Client Corp 0276,Mid-Market,LATAM
+CUST-0277,Client Corp 0277,Mid-Market,North America
+CUST-0278,Client Corp 0278,Mid-Market,North America
+CUST-0279,Client Corp 0279,Mid-Market,LATAM
+CUST-0280,Client Corp 0280,Mid-Market,APAC
+CUST-0281,Client Corp 0281,Enterprise,APAC
+CUST-0282,Client Corp 0282,SMB,North America
+CUST-0283,Client Corp 0283,SMB,North America
+CUST-0284,Client Corp 0284,SMB,EMEA
+CUST-0285,Client Corp 0285,Mid-Market,LATAM
+CUST-0286,Client Corp 0286,SMB,EMEA
+CUST-0287,Client Corp 0287,SMB,EMEA
+CUST-0288,Client Corp 0288,Mid-Market,North America
+CUST-0289,Client Corp 0289,SMB,APAC
+CUST-0290,Client Corp 0290,Mid-Market,North America
+CUST-0291,Client Corp 0291,SMB,North America
+CUST-0292,Client Corp 0292,SMB,North America
+CUST-0293,Client Corp 0293,Mid-Market,EMEA
+CUST-0294,Client Corp 0294,SMB,North America
+CUST-0295,Client Corp 0295,SMB,North America
+CUST-0296,Client Corp 0296,Mid-Market,EMEA
+CUST-0297,Client Corp 0297,Mid-Market,North America
+CUST-0298,Client Corp 0298,SMB,EMEA
+CUST-0299,Client Corp 0299,Mid-Market,North America
+CUST-0300,Client Corp 0300,SMB,EMEA
+CUST-0301,Client Corp 0301,SMB,EMEA
+CUST-0302,Client Corp 0302,Mid-Market,North America
+CUST-0303,Client Corp 0303,Mid-Market,North America
+CUST-0304,Client Corp 0304,Mid-Market,North America
+CUST-0305,Client Corp 0305,Mid-Market,North America
+CUST-0306,Client Corp 0306,Enterprise,LATAM
+CUST-0307,Client Corp 0307,Mid-Market,North America
+CUST-0308,Client Corp 0308,SMB,APAC
+CUST-0309,Client Corp 0309,Mid-Market,North America
+CUST-0310,Client Corp 0310,SMB,EMEA
+CUST-0311,Client Corp 0311,SMB,APAC
+CUST-0312,Client Corp 0312,SMB,EMEA
+CUST-0313,Client Corp 0313,SMB,EMEA
+CUST-0314,Client Corp 0314,Enterprise,North America
+CUST-0315,Client Corp 0315,Mid-Market,North America
+CUST-0316,Client Corp 0316,Mid-Market,LATAM
+CUST-0317,Client Corp 0317,SMB,APAC
+CUST-0318,Client Corp 0318,SMB,LATAM
+CUST-0319,Client Corp 0319,SMB,North America
+CUST-0320,Client Corp 0320,SMB,EMEA
+CUST-0321,Client Corp 0321,Mid-Market,LATAM
+CUST-0322,Client Corp 0322,Mid-Market,North America
+CUST-0323,Client Corp 0323,Mid-Market,North America
+CUST-0324,Client Corp 0324,SMB,EMEA
+CUST-0325,Client Corp 0325,Enterprise,EMEA
+CUST-0326,Client Corp 0326,Mid-Market,APAC
+CUST-0327,Client Corp 0327,Mid-Market,North America
+CUST-0328,Client Corp 0328,Mid-Market,APAC
+CUST-0329,Client Corp 0329,SMB,North America
+CUST-0330,Client Corp 0330,SMB,North America
+CUST-0331,Client Corp 0331,SMB,North America
+CUST-0332,Client Corp 0332,Mid-Market,APAC
+CUST-0333,Client Corp 0333,SMB,EMEA
+CUST-0334,Client Corp 0334,SMB,EMEA
+CUST-0335,Client Corp 0335,SMB,North America
+CUST-0336,Client Corp 0336,SMB,APAC
+CUST-0337,Client Corp 0337,Enterprise,North America
+CUST-0338,Client Corp 0338,Mid-Market,APAC
+CUST-0339,Client Corp 0339,SMB,North America
+CUST-0340,Client Corp 0340,SMB,North America
+CUST-0341,Client Corp 0341,SMB,EMEA
+CUST-0342,Client Corp 0342,SMB,North America
+CUST-0343,Client Corp 0343,SMB,EMEA
+CUST-0344,Client Corp 0344,SMB,EMEA
+CUST-0345,Client Corp 0345,SMB,North America
+CUST-0346,Client Corp 0346,Mid-Market,APAC
+CUST-0347,Client Corp 0347,Mid-Market,North America
+CUST-0348,Client Corp 0348,SMB,EMEA
+CUST-0349,Client Corp 0349,SMB,LATAM
+CUST-0350,Client Corp 0350,Mid-Market,EMEA
+CUST-0351,Client Corp 0351,Mid-Market,North America
+CUST-0352,Client Corp 0352,Enterprise,LATAM
+CUST-0353,Client Corp 0353,Mid-Market,EMEA
+CUST-0354,Client Corp 0354,SMB,North America
+CUST-0355,Client Corp 0355,SMB,North America
+CUST-0356,Client Corp 0356,Mid-Market,APAC
+CUST-0357,Client Corp 0357,SMB,EMEA
+CUST-0358,Client Corp 0358,Mid-Market,EMEA
+CUST-0359,Client Corp 0359,Enterprise,APAC
+CUST-0360,Client Corp 0360,Mid-Market,APAC
+CUST-0361,Client Corp 0361,SMB,North America
+CUST-0362,Client Corp 0362,Mid-Market,North America
+CUST-0363,Client Corp 0363,SMB,North America
+CUST-0364,Client Corp 0364,Mid-Market,EMEA
+CUST-0365,Client Corp 0365,Enterprise,North America
+CUST-0366,Client Corp 0366,SMB,EMEA
+CUST-0367,Client Corp 0367,Enterprise,APAC
+CUST-0368,Client Corp 0368,Enterprise,APAC
+CUST-0369,Client Corp 0369,SMB,North America
+CUST-0370,Client Corp 0370,SMB,APAC
+CUST-0371,Client Corp 0371,SMB,North America
+CUST-0372,Client Corp 0372,SMB,APAC
+CUST-0373,Client Corp 0373,SMB,North America
+CUST-0374,Client Corp 0374,Mid-Market,North America
+CUST-0375,Client Corp 0375,SMB,APAC
+CUST-0376,Client Corp 0376,SMB,North America
+CUST-0377,Client Corp 0377,Mid-Market,North America
+CUST-0378,Client Corp 0378,SMB,EMEA
+CUST-0379,Client Corp 0379,Mid-Market,EMEA
+CUST-0380,Client Corp 0380,SMB,EMEA
+CUST-0381,Client Corp 0381,SMB,EMEA
+CUST-0382,Client Corp 0382,Mid-Market,EMEA
+CUST-0383,Client Corp 0383,Mid-Market,North America
+CUST-0384,Client Corp 0384,Enterprise,North America
+CUST-0385,Client Corp 0385,Mid-Market,North America
+CUST-0386,Client Corp 0386,Mid-Market,LATAM
+CUST-0387,Client Corp 0387,SMB,EMEA
+CUST-0388,Client Corp 0388,SMB,North America
+CUST-0389,Client Corp 0389,Mid-Market,EMEA
+CUST-0390,Client Corp 0390,Mid-Market,LATAM
+CUST-0391,Client Corp 0391,Enterprise,North America
+CUST-0392,Client Corp 0392,SMB,EMEA
+CUST-0393,Client Corp 0393,SMB,EMEA
+CUST-0394,Client Corp 0394,Mid-Market,EMEA
+CUST-0395,Client Corp 0395,SMB,North America
+CUST-0396,Client Corp 0396,Enterprise,APAC
+CUST-0397,Client Corp 0397,Enterprise,LATAM
+CUST-0398,Client Corp 0398,SMB,EMEA
+CUST-0399,Client Corp 0399,Mid-Market,EMEA
+CUST-0400,Client Corp 0400,Mid-Market,LATAM

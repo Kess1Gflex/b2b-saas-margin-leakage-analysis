@@ -1,0 +1,6 @@
+product_id,product_name,list_price,delivery_cost,onboarding_cost
+PRD-01,Starter Seat,1200,240,150
+PRD-02,Growth Suite,3600,720,450
+PRD-03,Pro Analytics,7200,1440,1100
+PRD-04,Enterprise Core,18000,3600,3200
+PRD-05,AI Add-On Pack,4800,960,300
