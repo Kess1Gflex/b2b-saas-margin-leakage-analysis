@@ -1,141 +1,382 @@
 # Margin Leakage Analysis: Finding and Fixing Discount-Driven Profit Loss
 
-> A sales-ops analysis of 2,500 B2B software deals that isolates **where** margin is leaking, **who** is driving it, and **what a discount-cap policy would be worth**, including a churn-adjusted simulator.
+A sales operations analysis of **2,500 B2B software deals** designed to identify where discount-driven margin leakage occurs, which sales representatives are responsible, and how much profit a targeted discount-cap policy could recover.
 
-**[View the live model in Google Sheets](https://docs.google.com/spreadsheets/d/1A_ZGvrQZ8tUCv2smoLl0nm-bSV7d4l0YW6487r0_qJ0/edit?usp=sharing)** (all formulas, pivots and the interactive simulator)
+The project combines a Google Sheets financial model with a four-page interactive Power BI dashboard to investigate pricing behaviour, identify the root cause of profit loss, and simulate alternative discount policies.
 
-**Raw data:** the original uncleaned file is in [`/BA_Margin_Project`](./BA_Margin_Project) for anyone who wants to audit the starting point.
+## Project Deliverables
 
----
+- **[Google Sheets Model](https://docs.google.com/spreadsheets/d/1A_ZGvrQZ8tUCv2smoLl0nm-bSV7d4l0YW6487r0_qJ0/edit?usp=sharing)** – Deal-level calculations, pivot tables, root-cause analysis and churn-adjusted policy simulator.
+- **[Power BI Dashboard (.PBIX)](./Margin_Leakage.pbix)** – Downloadable interactive dashboard for Power BI Desktop users.
+- **[Dashboard Screenshots](#dashboard-tour)** – Preview of all four dashboard pages directly in this repository.
 
-## TL;DR for managers
-
-| | |
-|---|---|
-| **Problem** | Discounts cost the business **$4.94M** on $32.6M of list-price revenue, taking blended margin to 69.3%. |
-| **Root cause** | The leak is **100% a rep-tier behaviour issue**. Junior reps discount **28.1%** on average vs **~9%** for Account Executives and Seniors, on the same average deal size (2.4 seats). |
-| **Not the cause** | Customer segment. Average discount is flat across Enterprise, Mid-Market and SMB (15.2% to 15.3%). |
-| **Recommendation** | A **15% discount cap for Junior reps only**, phased in from 20%. Modelled gain: **+$812,975 over 18 months (about +$542K annualised)**. |
-| **Risk threshold** | The policy stays profitable until churn on capped deals reaches roughly **18 to 19%**. The model assumes 10%. |
+**Raw data:** The original uncleaned dataset is available in [`BA_Margin_Project/`](./BA_Margin_Project/) for anyone interested in auditing the starting point.
 
 ---
 
-## Business question
+## Executive Summary
 
-Revenue looked healthy, but margin was lower than the cost structure suggested. The questions:
-
-1. Is discounting the cause, and if so, where is it concentrated (rep, tier, region, segment, product)?
-2. Would a discount cap recover profit after accounting for customers who walk away?
-3. Which version of the policy is worth rolling out?
-
-## Dataset
-
-Synthetic dataset modelled on a B2B SaaS sales team.
-
-| Item | Detail |
+| Category | Finding |
 |---|---|
-| Period | Jan 2025 to Jun 2026 (18 months) |
-| Deals | 2,500 |
-| Reps | 15 across 3 tiers (Junior, Account Executive, Senior) |
-| Customers | 400 across 3 segments (Enterprise, Mid-Market, SMB) |
-| Products | 5 (Starter Seat, Growth Suite, Pro Analytics, Enterprise Core, AI Add-On Pack) |
+| **Problem** | Discounts cost the business **$4.94M** on $32.6M of list-price revenue, reducing blended profit margin to 69.3%. |
+| **Root Cause** | Junior sales representatives offer significantly higher discounts, averaging **28.11%**, compared with approximately 9% for Account Executives and Senior representatives. |
+| **Financial Impact** | Junior representatives account for **$2.92M (59%)** of total discount leakage. |
+| **Customer Segment** | Discounting is consistent across Enterprise, Mid-Market and SMB customers, averaging between 15.19% and 15.26%. |
+| **Product Exposure** | Enterprise Core ($1.97M) and Pro Analytics ($1.38M) account for approximately two-thirds of total leakage. |
+| **Recommendation** | Introduce a **15% discount cap for Junior representatives only**, phased in from 20%. |
+| **Projected Gain** | **+$812,975 over 18 months**, equivalent to approximately $541,983 annualised. |
+| **Risk Threshold** | The policy remains profitable until churn on capped deals reaches approximately 18–19%. The model assumes 10%. |
+
+**Key takeaway:** Discount-driven margin leakage is primarily a sales-representative pricing behaviour issue rather than a customer-segment issue. A targeted discount policy could recover substantial profit without unnecessarily restricting experienced sales representatives.
+
+---
+
+## Business Problem
+
+Revenue appeared healthy, but profit margins were lower than expected.
+
+The analysis investigates three business questions:
+
+1. Is discounting responsible for the margin reduction, and where is the leakage concentrated?
+2. Which representatives, products, regions and customer segments contribute most to the problem?
+3. Would introducing a discount cap recover profit after accounting for potential customer churn?
+
+The objective is to move beyond identifying the problem and quantify the financial value of a potential solution.
+
+## Dataset Overview
+
+The analysis uses a synthetic dataset modelled on a B2B SaaS sales organisation.
+
+| Dataset Attribute | Description |
+|---|---|
+| Analysis Period | January 2025 – June 2026 |
+| Total Deals | 2,500 |
+| Sales Representatives | 15 |
+| Representative Tiers | Junior, Account Executive, Senior |
+| Customers | 400 |
+| Customer Segments | Enterprise, Mid-Market, SMB |
+| Products | 5 |
 | Regions | North America, EMEA, APAC, LATAM |
 
-### Workbook structure
+### Workbook Structure
 
-| Tab | Purpose |
+| Worksheet | Description |
 |---|---|
-| `Fact_Deals` | One row per deal: close date, customer, rep, product, seats, discount % |
-| `Dim_Reps`, `Dim_Products`, `Dim_Customers` | Lookup tables (rep tier and region, list price and costs, customer segment) |
-| `Modeled_Deals` | Deal-level calculations: revenue, net revenue, cost, net profit, and simulated values under the cap |
-| `1_Root_Cause_Analysis` | Pivot tables and charts breaking margin down by tier, segment, region and rep |
-| `2_Discount_Simulator` | Policy controls (cap %, expected churn %), scenario comparison and sensitivity matrix |
+| `Fact_Deals` | Deal-level transactional records containing close date, customer, representative, product, seats and discount percentage. |
+| `Dim_Reps` | Representative information, including sales tier and region. |
+| `Dim_Products` | Product information, including list price and delivery costs. |
+| `Dim_Customers` | Customer information and segmentation. |
+| `Modeled_Deals` | Calculated revenue, net revenue, costs, profit and simulated policy outcomes. |
+| `1_Root_Cause_Analysis` | Pivot tables and charts analysing margin leakage across different business dimensions. |
+| `2_Discount_Simulator` | Discount-cap controls, churn assumptions, scenario comparisons and sensitivity analysis. |
 
-## Method
+---
 
-**1. Build the deal-level model.** For each deal:
+## Methodology
 
-- Revenue = seats x list price
-- Net revenue = revenue x (1 - discount %)
-- Total cost = seats x delivery cost + one-time onboarding cost
-- Net profit = net revenue - total cost
-- Profit margin = net profit / net revenue
+### 1. Data Modelling and Financial Calculations
 
-**2. Isolate the driver.** Pivoted discount and margin by rep tier, customer segment, region and individual rep to test one explanation at a time, and ruled out the ones that didn't hold.
+Each transaction was modelled to calculate its financial performance.
 
-**3. Simulate the policy.** For every deal above the cap, re-price it at the cap, then apply the expected churn rate (a churned deal loses its full profit). Deals at or below the cap are unchanged. Controls for cap % and churn % drive the whole simulator, and a sensitivity matrix shows results across a range of both.
+The following calculations were applied:
 
-## Key findings
+- **Revenue** = Seats × List Price
+- **Net Revenue** = Revenue × (1 − Discount %)
+- **Total Cost** = Seats × Delivery Cost + One-Time Onboarding Cost
+- **Net Profit** = Net Revenue − Total Cost
+- **Profit Margin** = Net Profit / Net Revenue
 
-### 1. The leak sits in the Junior tier
+### 2. Exploratory Data Analysis and Root-Cause Investigation
 
-| Rep tier | Avg discount | Profit margin |
-|---|---|---|
+Pivot tables and comparative analysis were used to investigate discounting and profitability across:
+
+- Sales representative tiers.
+- Individual sales representatives.
+- Customer segments.
+- Geographical regions.
+- Product categories.
+
+The objective was to determine whether margin leakage was driven by customer characteristics, product pricing, geographical differences or representative behaviour.
+
+### 3. Discount Policy Simulation
+
+A scenario-based financial model was developed to evaluate the impact of introducing discount caps.
+
+The model:
+
+- Identifies deals exceeding the selected discount cap.
+- Recalculates their selling price at the cap.
+- Applies an expected churn rate to affected deals.
+- Assumes churned deals lose their full modelled profit.
+- Compares current profit against simulated profit.
+- Evaluates alternative discount caps and churn assumptions through a sensitivity matrix.
+
+### 4. Power BI Dashboard Development
+
+The transactional and dimension tables were loaded into Power BI and structured using a star-schema data model with a dedicated date table.
+
+DAX measures were created for:
+
+- Revenue
+- Net Revenue
+- Discount Leakage
+- Net Profit
+- Profit Margin %
+- Average Discount %
+- Simulated Net Profit
+- Profit Gain
+- Affected Deals
+
+Interactive what-if parameters, slicers, drill-down functionality and a decomposition tree were implemented to support business investigation and decision-making.
+
+---
+
+## Dashboard Tour
+
+The Power BI dashboard consists of four interactive pages.
+
+### Page 1: Executive Summary
+
+![Executive Summary](./images/01_executive_summary.png)
+
+Provides a high-level overview of business performance through:
+
+- Total Revenue.
+- Net Revenue.
+- Net Profit.
+- Profit Margin.
+- Discount Leakage.
+- Average Discount by Representative Tier.
+- Revenue and Profit Margin Trends.
+
+Interactive slicers allow users to explore performance by year, representative tier, region and customer segment.
+
+### Page 2: Root Cause Analysis
+
+![Root Cause Analysis](./images/02_root_cause.png)
+
+Investigates the distribution of discount-driven profit leakage.
+
+Key visualisations include:
+
+- Discount Percentage vs Profit Margin by Sales Representative.
+- Discount Leakage by Product and Representative Tier.
+- Leakage and Margin Comparison Across Tiers.
+
+This page highlights the concentration of high discounting among Junior representatives.
+
+### Page 3: Discount Policy Simulation
+
+![Discount Policy Simulation](./images/03_policy_simulation.png)
+
+An interactive scenario-testing page designed to evaluate the financial impact of alternative discount policies.
+
+Features include:
+
+- Adjustable discount-cap slider.
+- All Representatives vs Junior Only policy scope.
+- Current vs Simulated Net Profit.
+- Projected Profit Gain.
+- Affected Deals.
+- Profit Gain by Representative Tier.
+- Automatically generated scenario takeaways.
+
+### Page 4: Deal-Level Investigation
+
+![Deal-Level Investigation](./images/04_deal_level.png)
+
+Provides transaction-level investigation and auditability.
+
+Features include:
+
+- Interactive decomposition tree.
+- Drill-down by representative tier, region, representative, product and customer segment.
+- Deal-level audit table.
+- Revenue, discount percentage, net profit and profit margin.
+
+This page allows users to investigate the individual transactions contributing to the overall margin leakage.
+
+---
+
+## Key Findings
+
+### 1. Junior Representatives Drive the Largest Share of Leakage
+
+| Representative Tier | Average Discount | Profit Margin |
+|---|---:|---:|
 | Junior | 28.11% | 63.21% |
 | Account Executive | 9.06% | 71.67% |
 | Senior | 8.74% | 71.28% |
 
-An **8.5-point margin gap** with identical deal sizes means the cause is pricing behaviour, not larger or smaller orders.
+Junior representatives discount significantly more than their experienced counterparts.
 
-### 2. It is not the customer segment
+The resulting margin gap is approximately 8.5 percentage points.
 
-Avg discount: Enterprise 15.26%, Mid-Market 15.22%, SMB 15.19%. Margins stay tightly clustered between 68.77% and 69.69%.
+Despite having the same average deal size of 2.4 seats, Junior representatives generate **$2.92M of the $4.94M total discount leakage**.
 
-### 3. It is a tier-wide enablement gap, not one office
+### 2. Customer Segment Is Not the Primary Driver
 
-Junior discounting is high everywhere Junior reps work: EMEA 27.18%, LATAM 29.16%, North America 29.83% (APAC has no Junior reps). EMEA carries the largest dollar exposure, with 493 Junior deals and $4.42M net revenue.
+Average discounting is remarkably consistent across customer segments.
 
-### 4. Every top discounter is Junior
+| Customer Segment | Average Discount |
+|---|---:|
+| Enterprise | 15.26% |
+| Mid-Market | 15.22% |
+| SMB | 15.19% |
 
-The five highest-discounting reps (20.76% to 30.20%) are all Junior. There is an **11.3-point cliff** between them and the highest-discounting Account Executive (9.45%).
+Profit margins remain closely grouped between 68.77% and 69.69%.
 
-## Policy simulation (15% cap, 10% expected churn on capped deals)
+This suggests that customer segment alone does not explain the observed margin leakage.
 
-| Scenario | Net profit gain (18 mo) | Annualised |
-|---|---|---|
-| **A. 15% cap, all reps** | +$661,859 | +$441,239 |
-| **B. 15% cap, Junior reps only (recommended)** | **+$812,975** | **+$541,983** |
+### 3. The Problem Is Consistent Across Regions
 
-Scenario A caps 993 deals (39.7% of all deals) and lowers average discount from 15.2% to 10.7%. It gains less than B because it also costs Account Executives (-$96,000) and Seniors (-$55,116) in churn on deals they were already pricing sensibly.
+Junior representative discounting remains high across the regions where Junior representatives operate.
 
-### Sensitivity: net profit impact of an all-reps cap
+| Region | Junior Average Discount |
+|---|---:|
+| EMEA | 27.18% |
+| LATAM | 29.16% |
+| North America | 29.83% |
 
-| Cap \ Churn | 0% | 10% | 20% |
-|---|---|---|---|
-| 10% | +$2,303,940 | +$1,053,039 | -$197,862 |
-| 15% | +$1,447,440 | +$661,859 | -$123,722 |
-| 20% | +$907,152 | +$438,520 | -$30,112 |
+There are no Junior representatives in APAC.
 
-**Break-even churn is roughly 18 to 19%** at a 15% cap. Beyond that, the cap destroys more profit than it recovers.
+EMEA carries the largest dollar exposure, with 493 Junior deals and $4.42M in net revenue.
 
-## Recommendation
+### 4. The Highest-Discounting Representatives Are All Junior
 
-1. **Cap discounts at 15% for Junior reps only.** It captures the full gain and avoids churn drag on tiers that are not the problem.
-2. **Phase it in** (20% first, then 15%) to protect retention while the gap closes.
-3. **Pair the cap with enablement**: approval workflow for exceptions and pricing/value-selling coaching for Junior reps.
-4. **Monitor churn on capped deals monthly** against the ~18% break-even threshold.
+The five highest-discounting representatives have average discounts ranging from 20.76% to 30.20%.
 
-## Assumptions and limitations
+All five belong to the Junior tier.
 
-- Data is **synthetic**. Findings demonstrate method, not a real company's performance.
-- Churn is a **single modelled rate** applied evenly to capped deals. Real churn would vary by customer, product and deal size.
-- A churned deal is assumed to lose **100% of its profit**.
-- Annualised figures scale the 18-month result to 12 months and assume consistent performance.
-- No price elasticity, upsell or lifetime-value effects are modelled. A fuller version would add them.
+There is an 11.3-percentage-point difference between the highest-discounting Junior representative and the highest-discounting Account Executive.
 
-## Tools
+This reinforces the finding that the problem is concentrated within the Junior representative tier.
 
-Google Sheets / Excel (pivot tables, formulas, charts, scenario controls).
+### 5. Two Products Account for Most of the Leakage
 
-## Repository contents
+| Product | Discount Leakage |
+|---|---:|
+| Enterprise Core | $1.97M |
+| Pro Analytics | $1.38M |
+
+Together, these products account for approximately two-thirds of total discount leakage.
+
+They should therefore receive additional attention when implementing discount approval controls.
+
+---
+
+## Discount Policy Simulation
+
+The recommended scenario evaluates a 15% discount cap applied exclusively to Junior representatives, with an assumed 10% churn rate on affected deals.
+
+### Scenario Comparison
+
+| Scenario | Net Profit Gain (18 Months) | Annualised Gain |
+|---|---:|---:|
+| 15% Cap – All Representatives | +$661,859 | +$441,239 |
+| **15% Cap – Junior Only** | **+$812,975** | **+$541,983** |
+
+The Junior-only policy produces a higher modelled profit gain because it avoids unnecessary churn exposure among Account Executives and Senior representatives whose existing discounting is already relatively controlled.
+
+Under the all-representative scenario:
+
+- 993 deals are affected.
+- This represents 39.7% of all deals.
+- Average discount falls from 15.2% to 10.7%.
+- Churn-related profit losses reduce the potential benefit.
+
+### Sensitivity Analysis
+
+The following table evaluates the impact of different discount caps and churn assumptions under an all-representative policy.
+
+| Discount Cap / Churn | 0% Churn | 10% Churn | 20% Churn |
+|---|---:|---:|---:|
+| 10% Cap | +$2,303,940 | +$1,053,039 | -$197,862 |
+| 15% Cap | +$1,447,440 | +$661,859 | -$123,722 |
+| 20% Cap | +$907,152 | +$438,520 | -$30,112 |
+
+At a 15% cap, the break-even churn threshold is approximately 18–19%.
+
+Beyond this point, the financial losses associated with churn outweigh the profit recovered through discount reduction.
+
+---
+
+## Business Recommendations
+
+Based on the findings, the following actions are recommended:
+
+**1. Introduce a 15% Discount Cap for Junior Representatives**
+
+Apply targeted discount controls to the representative tier responsible for the largest share of leakage.
+
+**2. Implement a Phased Rollout**
+
+Begin with a 20% cap before gradually reducing it to 15%, allowing the organisation to monitor customer responses and retention.
+
+**3. Introduce Discount Approval Workflows**
+
+Require management approval for exceptions and provide pricing and value-selling training to Junior representatives.
+
+**4. Prioritise High-Leakage Products**
+
+Focus additional pricing controls on Enterprise Core and Pro Analytics deals.
+
+**5. Monitor Churn and Profitability Monthly**
+
+Track churn among affected deals against the modelled 18–19% break-even threshold.
+
+---
+
+## Assumptions and Limitations
+
+- The dataset is **synthetic** and designed to demonstrate analytical methods rather than represent the actual performance of a company.
+- Churn is modelled using a single assumed percentage applied uniformly to affected deals.
+- Real-world churn would likely vary by customer segment, product, deal size and customer relationship.
+- A churned deal is assumed to lose 100% of its modelled profit.
+- Annualised projections scale the 18-month results to 12 months and assume consistent performance.
+- The model does not account for price elasticity, upselling opportunities or customer lifetime value.
+
+These assumptions should be revisited using actual business data before implementing any real pricing policy.
+
+---
+
+## Tools and Technologies
+
+| Tool | Application |
+|---|---|
+| Google Sheets / Excel | Financial modelling, formulas, pivot tables, charts and scenario analysis. |
+| Power BI Desktop | Interactive dashboard development, data modelling and business intelligence reporting. |
+| DAX | Financial measures, profit calculations and interactive scenario analysis. |
+| Power Query | Data preparation and transformation. |
+
+---
+
+## Repository Structure
 
 ```text
-.
+Data_Portfolio/
+│
 ├── README.md
-├── BA_Margin_Project/        # raw, uncleaned source file
-└── images/                   # dashboard & simulator screenshots
+│
+├── Margin_Leakage.pbix
+│
+├── BA_Margin_Project/
+│   └── Raw source data
+│
+└── images/
+    ├── 01_executive_summary.png
+    ├── 02_root_cause.png
+    ├── 03_policy_simulation.png
+    └── 04_deal_level.png
 ```
+
+---
 
 ## Author
 
-**Blessing Ogburogho** — Business & Data Analyst
+**Blessing Ogburogho**  
+Business & Data Analyst
+
+[LinkedIn](https://www.linkedin.com/in/ogburogho-blessing-22376b23a/) | [GitHub Portfolio](https://github.com/Kess1Gflex/Data_Portfolio)
+
+*Turning data into insights, insights into decisions, and decisions into measurable business value.*
